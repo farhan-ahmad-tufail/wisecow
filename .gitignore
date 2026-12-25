@@ -1,0 +1,6 @@
+*.log
+*.key
+*.crt
+kubeconfig*
+__pycache__/
+!samples/*.log

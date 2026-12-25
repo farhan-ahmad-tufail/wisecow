@@ -1,0 +1,30 @@
+# Self-signed root -> private CA -> server certificate (auto-renewed by cert-manager)
+apiVersion: cert-manager.io/v1
+kind: Issuer
+metadata: {name: selfsigned, namespace: wisecow}
+spec:
+  selfSigned: {}
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata: {name: wisecow-ca, namespace: wisecow}
+spec:
+  isCA: true
+  commonName: wisecow-ca
+  secretName: wisecow-ca
+  duration: 8760h
+  issuerRef: {name: selfsigned, kind: Issuer}
+---
+apiVersion: cert-manager.io/v1
+kind: Issuer
+metadata: {name: wisecow-ca, namespace: wisecow}
+spec:
+  ca: {secretName: wisecow-ca}
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata: {name: wisecow-tls, namespace: wisecow}
+spec:
+  secretName: wisecow-tls
+  dnsNames: [wisecow.local]
+  issuerRef: {name: wisecow-ca, kind: Issuer}
