@@ -55,3 +55,14 @@ python3 scripts/log_analyzer.py samples/access.log --top 3
 - Wisecow handles one connection per pod at a time, so it is not suited to high traffic.
 - Traefik is used because the community ingress-nginx project has been retired.
 - The CD kubeconfig is cluster-admin and port 6443 is reachable from GitHub runners. This is acceptable for a short-lived demo only; production would use a scoped ServiceAccount or a pull-based tool such as Argo CD.
+
+## Screenshots
+### CI/CD pipeline
+![Pipeline](screenshots/pipeline.png)
+### Kubernetes resources
+![Resources](screenshots/resources.png)
+### TLS verification
+![TLS](screenshots/tls.png)
+![Cow](screenshots/cow.png)
+### Scripts
+![Scripts](screenshots/scripts.png)
