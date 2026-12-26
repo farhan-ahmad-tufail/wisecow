@@ -72,7 +72,7 @@ jobs:
       - name: Install Traefik
         run: |
           helm install traefik traefik --repo https://traefik.github.io/charts --version 43.2.0 \
-            -n traefik --create-namespace --set service.type=ClusterIP --wait
+            -n traefik --create-namespace --set service.spec.type=ClusterIP --wait
       - run: bash scripts/deploy.sh "$IMAGE"
       - name: HTTPS smoke test
         run: |

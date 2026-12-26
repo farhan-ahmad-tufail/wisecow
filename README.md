@@ -24,7 +24,7 @@ docker build -t wisecow:dev .
 kind create cluster
 kind load docker-image wisecow:dev
 helm install traefik traefik --repo https://traefik.github.io/charts --version 43.2.0 \
-  -n traefik --create-namespace --set service.type=ClusterIP --wait
+  -n traefik --create-namespace --set service.spec.type=ClusterIP --wait
 bash scripts/deploy.sh wisecow:dev
 kubectl -n traefik port-forward svc/traefik 8443:443
 ```
